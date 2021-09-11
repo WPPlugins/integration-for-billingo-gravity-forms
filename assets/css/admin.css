@@ -122,3 +122,31 @@
 	width: 100%;
 	margin: 0 0 10px 0 !important;
 }
+
+.gf_billingo_pro_version_active {
+	color: green;
+	margin: 0 0 10px 0;
+}
+
+.gf_billingo_pro_label {
+	display: inline-block;
+	font-style: normal;
+	background: #FF6867;
+	border-radius: 3px;
+	margin-left: 5px;
+	vertical-align: middle;
+	color: #fff;
+	font-weight: normal;
+	font-size: 12px;
+	padding: 2px 5px;
+	margin-top: -3px;
+}
+
+.gf_billingo_pro_alert {
+	margin: 20px 0 0 0;
+	display: none;
+}
+
+.gf_billingo_pro_alert p {
+	margin: 0;
+}

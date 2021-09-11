@@ -3,7 +3,7 @@
 Plugin Name: Integration for Billingo & Gravity Forms
 Plugin URI: https://visztpeter.me
 Description: Billingo összeköttetés automatikus számlakészítéshez a Gravity Forms-ban készített űrlapokhoz(nem hivatalos bővítmény)
-Version: 1.0
+Version: 1.0.1
 Author: Viszt Péter
 License: GPL-2.0+
 Text Domain: integration-for-billingo-gravity-forms

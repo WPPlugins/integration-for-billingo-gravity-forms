@@ -3,10 +3,10 @@ msgstr ""
 "Project-Id-Version: Integration for Szamlazz.hu & WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-12-04 20:34+0000\n"
-"PO-Revision-Date: 2021-09-10 11:52+0000\n"
+"PO-Revision-Date: 2021-09-10 11:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: Magyar\n"
-"Language: hu_HU\n"
+"Language: hu-HU\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -16,56 +16,68 @@ msgstr ""
 "X-Language: hu\n"
 "X-Source-Language: en\n"
 
-#: class-gf-billingo.php:274
+#: class-gf-billingo.php:319
 msgid "A note visible on the invoice"
 msgstr "Megjegyzés a számlán"
 
-#: class-gf-billingo.php:424
+#: class-gf-billingo.php:118
+msgid ""
+"Acitvate the PRO version using the license key you bought on <a href=\"https:"
+"//visztpeter.me\" target=\"_blank\">visztpeter.me</a>."
+msgstr ""
+"PRO verzió aktiválása, amihez a licensz kulcsot <a href=\"https://visztpeter."
+"me\" target=\"_blank\">itt</a> tudod megvenni."
+
+#: class-gf-billingo.php:132
+msgid "Activate"
+msgstr "Aktiválás"
+
+#: class-gf-billingo.php:470
 msgid "Address (street, number)"
 msgstr "Cím(utca, házszám)"
 
-#: class-gf-billingo.php:1470
+#: class-gf-billingo.php:1517
 msgid "Advance payment"
 msgstr "Előre utalás"
 
-#: class-gf-billingo.php:118 class-gf-billingo.php:225
+#: class-gf-billingo.php:154 class-gf-billingo.php:267
 msgid "API V3 key"
 msgstr "API V3 kulcs"
 
-#: class-gf-billingo.php:250
+#: class-gf-billingo.php:292
 msgid "Automatic invoicing"
 msgstr "Automata számlakészítés"
 
-#: class-gf-billingo.php:293
+#: class-gf-billingo.php:338
 msgid "Bank account"
 msgstr "Bankszámlaszám"
 
-#: class-gf-billingo.php:1467
+#: class-gf-billingo.php:1514
 msgid "Barion"
 msgstr "Barion"
 
-#: class-gf-billingo.php:1468
+#: class-gf-billingo.php:1515
 msgid "Barter"
 msgstr "Barter"
 
-#: class-gf-billingo.php:560
+#: class-gf-billingo.php:607
 msgid "Bekapcsolás"
 msgstr "Bekapcsolás"
 
-#: class-gf-billingo.php:1490
+#: class-gf-billingo.php:1537
 msgid "Bill of exchange"
 msgstr "Váltó"
 
-#: class-gf-billingo.php:113
+#: class-gf-billingo.php:149
 msgid "Billingo account settings"
 msgstr "Billingo fiók beállítások"
 
-#: class-gf-billingo.php:1008
+#: class-gf-billingo.php:1055
 #, php-format
 msgid "Billingo invoice generation failed! Error code: %s"
 msgstr "Billingo számlakészítés sikertelen. Hibakód: %s"
 
-#: class-gf-billingo.php:833
+#: class-gf-billingo.php:880
 #, php-format
 msgid ""
 "Billingo invoice generation failed! Unable to create customer. Error code: %s"
@@ -73,20 +85,20 @@ msgstr ""
 "Billingo számlakészítés sikertelen. Nem sikerült az ügyfelet létrehozni. "
 "Hibakód: %s"
 
-#: class-gf-billingo.php:1051
+#: class-gf-billingo.php:1098
 msgid ""
 "Billingo proform invoice successfully generated and sent to the customer."
 msgstr "Billingo díjbekérő létrehozva és elküldve a vásárlónak."
 
-#: class-gf-billingo.php:1053
+#: class-gf-billingo.php:1100
 msgid "Billingo proform invoice successfully generated."
 msgstr "Billingo díjbekérő létrehozva."
 
-#: class-gf-billingo.php:1062
+#: class-gf-billingo.php:1109
 msgid "Billingo proform invoice successfully generated. Invoice number: "
 msgstr "Billingo díjbekérő létrehozva. Sorszám:"
 
-#: class-gf-billingo.php:1128
+#: class-gf-billingo.php:1175
 #, php-format
 msgid "Billingo reverse invoice generation failed! Error code: %s"
 msgstr "Billingo sztornó számlakészítés sikertelen! Hibakód: %s"
@@ -99,143 +111,159 @@ msgstr ""
 "Billingo összeköttetés automatikus számlakészítéshez a Gravity Forms-ban "
 "készített űrlapokhoz(nem hivatalos bővítmény)"
 
-#: class-gf-billingo.php:221
+#: includes/views/html-notice-welcome.php:14
+msgid "Buy the PRO version"
+msgstr "PRO verzió megvásárlása"
+
+#: class-gf-billingo.php:263
 msgid "Can be anything, like invoice generation"
 msgstr "Bármi lehet, például számlakészítés"
 
-#: class-gf-billingo.php:1473
+#: class-gf-billingo.php:1520
 msgid "Cash"
 msgstr "Készpénz"
 
-#: class-gf-billingo.php:1489
+#: class-gf-billingo.php:1536
 msgid "Cash on delivery"
 msgstr "Utánvét"
 
-#: class-gf-billingo.php:410
+#: class-gf-billingo.php:456
 msgid "City"
 msgstr "Város"
 
-#: class-gf-billingo.php:396
+#: class-gf-billingo.php:442
 msgid "Company"
 msgstr "Céges"
 
-#: class-gf-billingo.php:1471
+#: class-gf-billingo.php:1518
 msgid "Compensation"
 msgstr "Kompenzáció"
 
-#: class-gf-billingo.php:684
+#: class-gf-billingo.php:731
 msgid "Completed"
 msgstr "Fizetettnek jelölés"
 
-#: class-gf-billingo.php:495 class-gf-billingo.php:498
+#: class-gf-billingo.php:542 class-gf-billingo.php:545
 #| msgid "Conditional logic"
 msgid "Conditional mode"
 msgstr "Feltételes mód"
 
-#: class-gf-billingo.php:403
+#: class-gf-billingo.php:449
 msgid "Country"
 msgstr "Ország"
 
-#: class-gf-billingo.php:1472
+#: class-gf-billingo.php:1519
 msgid "Coupon"
 msgstr "Kupon"
 
-#: class-gf-billingo.php:1466
+#: class-gf-billingo.php:1513
 msgid "Credit card"
 msgstr "Bankkártya"
 
-#: class-gf-billingo.php:334
+#: class-gf-billingo.php:380
 msgid "Croatian"
 msgstr "Horvát"
 
-#: class-gf-billingo.php:370
+#: class-gf-billingo.php:416
 msgid "Customer details"
 msgstr "Vásárló adatok"
 
-#: class-gf-billingo.php:1474
+#: class-gf-billingo.php:130
+msgid "Deactivate"
+msgstr "Deaktiválás"
+
+#: class-gf-billingo.php:1521
 msgid "Deduction"
 msgstr "Levonás"
 
-#: class-gf-billingo.php:1324
+#: class-gf-billingo.php:1371
 msgid "Documentation"
 msgstr "Dokumentáció"
 
-#: class-gf-billingo.php:673 class-gf-billingo.php:724
+#: class-gf-billingo.php:720 class-gf-billingo.php:771
 msgid "Download"
 msgstr "Letöltés"
 
-#: class-gf-billingo.php:238 class-gf-billingo.php:514
+#: class-gf-billingo.php:126
+msgid "E-mail address used for purchase"
+msgstr "Vásárláshoz használt e-mail cím"
+
+#: class-gf-billingo.php:123
+msgid "E-mail address:"
+msgstr "E-mail cím:"
+
+#: class-gf-billingo.php:280 class-gf-billingo.php:561
 msgid "Electronic"
 msgstr "Elektronikus"
 
-#: class-gf-billingo.php:375
+#: class-gf-billingo.php:421
 #| msgid "E-mail address"
 msgid "Email address"
 msgstr "Email cím"
 
-#: class-gf-billingo.php:322
+#: class-gf-billingo.php:368
 msgid "English"
 msgstr "Angol"
 
-#: class-gf-billingo.php:438
+#: class-gf-billingo.php:484
 msgid "EU Adószám"
 msgstr "EU Adószám"
 
-#: class-gf-billingo.php:1035 class-gf-billingo.php:1138
+#: class-gf-billingo.php:1082 class-gf-billingo.php:1185
 msgid "Failed to create a download link for the invoice."
 msgstr "Nem sikerült létrehozni a letöltési linket a számlához."
 
-#: class-gf-billingo.php:1126
+#: class-gf-billingo.php:1173
 msgid "Failed to create a reverse invoice."
 msgstr "Nem sikerült sztornó számlát készíteni."
 
-#: class-gf-billingo.php:1024
+#: class-gf-billingo.php:1071
 msgid "Failed to email invoice."
 msgstr "Nem sikerült elküldeni emailben a számlát."
 
-#: class-gf-billingo.php:1248
+#: class-gf-billingo.php:1295
 #, php-format
 msgid "Failed to mark the Billingo invoice as paid! Error code: %s"
 msgstr "Nem sikerült fizetettnek jelölni a Billingo számlát! Hibakód: %s"
 
-#: class-gf-billingo.php:1246
+#: class-gf-billingo.php:1293
 msgid "Failed to mark the invoice as paid."
 msgstr "Nem sikerült fizetettnek jelölni a számlát."
 
-#: class-gf-billingo.php:217
+#: class-gf-billingo.php:259
 msgid "Feed name"
 msgstr "Feed neve"
 
-#: class-gf-billingo.php:389
+#: class-gf-billingo.php:435
 msgid "First name"
 msgstr "Keresztnév"
 
-#: class-gf-billingo.php:484
+#: class-gf-billingo.php:531
 msgid "For example pcs"
 msgstr "Például db"
 
-#: class-gf-billingo.php:330
+#: class-gf-billingo.php:376
 msgid "French"
 msgstr "Francia"
 
-#: class-gf-billingo.php:707
+#: class-gf-billingo.php:754
 msgid "Fullfilment date"
 msgstr "Teljesítés dátuma"
 
-#: class-gf-billingo.php:497
+#: class-gf-billingo.php:544
 msgid "Generate invoice, if "
 msgstr "Számla készítése, ha"
 
-#: class-gf-billingo.php:467
+#: class-gf-billingo.php:514
 msgid "Generate items based on the products"
 msgstr "Tételek létrehozása automatán a termék mezőkből"
 
-#: class-gf-billingo.php:697
+#: class-gf-billingo.php:744
 #| msgid "Create invoice"
 msgid "Genrate invoice"
 msgstr "Számlakészítés"
 
-#: class-gf-billingo.php:318
+#: class-gf-billingo.php:364
 msgid "German"
 msgstr "Német"
 
@@ -243,7 +271,7 @@ msgstr "Német"
 msgid "Gravity Forms + Billingo"
 msgstr "Gravity Forms + Billingo"
 
-#: class-gf-billingo.php:1469
+#: class-gf-billingo.php:1516
 msgid "Health insurance card"
 msgstr "Egészségpénztári kártya"
 
@@ -252,16 +280,16 @@ msgstr "Egészségpénztári kártya"
 msgid "https://visztpeter.me"
 msgstr "https://visztpeter.me"
 
-#: class-gf-billingo.php:314
+#: class-gf-billingo.php:360
 msgid "Hungarian"
 msgstr "Magyar"
 
-#: class-gf-billingo.php:229
+#: class-gf-billingo.php:271
 msgid "If left empty, it will use the value set in plugin settings"
 msgstr ""
 "Hagyd üresen, akkor a bővítmény beállításában lévő értéket fogja használni"
 
-#: class-gf-billingo.php:353
+#: class-gf-billingo.php:399
 msgid ""
 "If turned on, Billingo will email the customer about the invoice "
 "automatically."
@@ -278,19 +306,27 @@ msgstr ""
 "Szia! Tetszik a %sGravity Forms Billingo%s bővítmény? Kérlek, értékeld a "
 "WordPress.org-on. Csak egy perc az egész. Köszönöm!"
 
+#: includes/views/html-notice-welcome.php:12
+msgid ""
+"In order to use every function, like automatic invoicing, language settings "
+"and more, you might need the PRO version."
+msgstr ""
+"Az automata számlakészítés és egyéb extra beállítások a PRO verzióban "
+"érhetők el."
+
 #. Name of the plugin
 msgid "Integration for Billingo & Gravity Forms"
 msgstr "Gravity Forms Billingo összeköttetés"
 
-#: class-gf-billingo.php:713
+#: class-gf-billingo.php:760
 msgid "Invoice"
 msgstr "Számla"
 
-#: class-gf-billingo.php:301
+#: class-gf-billingo.php:346
 msgid "Invoice block"
 msgstr "Számlatömb"
 
-#: class-gf-billingo.php:680 class-gf-billingo.php:1066
+#: class-gf-billingo.php:727 class-gf-billingo.php:1113
 msgid "Invoice generated and sent to the customer."
 msgstr "Számla létrehozva és elküldve a vásárlónak. "
 
@@ -298,98 +334,106 @@ msgstr "Számla létrehozva és elküldve a vásárlónak. "
 msgid "Invoice generation failed"
 msgstr "Sikertelen számlakészítés"
 
-#: class-gf-billingo.php:1015
+#: class-gf-billingo.php:1062
 msgid "Invoice generation failed for an unknown reason."
 msgstr "Valamiért nem sikerült létrehozni a számlát."
 
-#: class-gf-billingo.php:1006
+#: class-gf-billingo.php:1053
 msgid "Invoice generation failed."
 msgstr "Sikertelen számlakészítés."
 
-#: class-gf-billingo.php:309
+#: class-gf-billingo.php:354
 msgid "Invoice language"
 msgstr "Számla nyelve"
 
-#: class-gf-billingo.php:453
+#: class-gf-billingo.php:499
 msgid "Invoice line items"
 msgstr "Számla tételek"
 
-#: class-gf-billingo.php:1114 class-gf-billingo.php:1208
+#: class-gf-billingo.php:1161 class-gf-billingo.php:1255
 msgid "Invoice not found."
 msgstr "Nem található a számla."
 
-#: class-gf-billingo.php:350
+#: class-gf-billingo.php:396
 msgid "Invoice notification"
 msgstr "Számlaértesítő"
 
-#: class-gf-billingo.php:681
+#: class-gf-billingo.php:728
 #| msgid "Invoice number"
 msgid "Invoice number:"
 msgstr "Sorszám:"
 
-#: class-gf-billingo.php:213
+#: class-gf-billingo.php:255
 msgid "Invoice settings"
 msgstr "Számla beállítások"
 
-#: class-gf-billingo.php:1068
+#: class-gf-billingo.php:1115
 msgid "Invoice successfully generated."
 msgstr "Számla sikeresen létrehozva."
 
-#: class-gf-billingo.php:1077
+#: class-gf-billingo.php:1124
 msgid "Invoice successfully generated. Invoice number: "
 msgstr "Számla sikeresen létrehova. Sorszám: "
 
-#: class-gf-billingo.php:1259 class-gf-billingo.php:1261
+#: class-gf-billingo.php:1306 class-gf-billingo.php:1308
 msgid "Invoice successfully marked as paid"
 msgstr "Számla sikeresen fizetettnek jelölve"
 
-#: class-gf-billingo.php:1253
+#: class-gf-billingo.php:1300
 msgid "Invoice successfully marked as paid."
 msgstr "Számla sikeresen fizetettnek jelölve."
 
-#: class-gf-billingo.php:232 class-gf-billingo.php:508
-#: class-gf-billingo.php:710
+#: class-gf-billingo.php:274 class-gf-billingo.php:555
+#: class-gf-billingo.php:757
 msgid "Invoice type"
 msgstr "Számla típusa"
 
-#: class-gf-billingo.php:326
+#: class-gf-billingo.php:372
 msgid "Italian"
 msgstr "Olasz"
 
-#: class-gf-billingo.php:474
+#: class-gf-billingo.php:521
 msgid "Item name"
 msgstr "Tétel elnevezése"
 
-#: class-gf-billingo.php:481
+#: class-gf-billingo.php:528
 msgid "Item quantity unit"
 msgstr "Mennyiségi egység"
 
-#: class-gf-billingo.php:268
+#: class-gf-billingo.php:313
 msgid "Just enter a number"
 msgstr "Csak számot kell megadni"
 
-#: class-gf-billingo.php:382
+#: class-gf-billingo.php:428
 msgid "Last name"
 msgstr "Vezetéknév"
 
-#: class-gf-billingo.php:456
+#: class-gf-billingo.php:125
+msgid "License key"
+msgstr "Licensz kulcs"
+
+#: class-gf-billingo.php:122
+msgid "License key:"
+msgstr "Licensz kulcs:"
+
+#: class-gf-billingo.php:502
 msgid "Line items"
 msgstr "Tételek"
 
-#: class-gf-billingo.php:1465
+#: class-gf-billingo.php:1512
 msgid "Loan"
 msgstr "Áruhitel"
 
-#: class-gf-billingo.php:260
+#: class-gf-billingo.php:304
 msgid "Mark as paid"
 msgstr "Fizetettnek jelölés"
 
-#: class-gf-billingo.php:686
+#: class-gf-billingo.php:733
 #| msgid "Mark as paid "
 msgid "Marked as paid"
 msgstr "Fizetettnek jelölés"
 
-#: class-gf-billingo.php:507
+#: class-gf-billingo.php:554
 msgid "Name"
 msgstr "Név"
 
@@ -397,19 +441,19 @@ msgstr "Név"
 msgid "No, thanks"
 msgstr "Nem, köszönöm"
 
-#: class-gf-billingo.php:1506
+#: class-gf-billingo.php:1553
 msgid "None"
 msgstr "Nincs"
 
-#: class-gf-billingo.php:272 class-gf-billingo.php:703
+#: class-gf-billingo.php:317 class-gf-billingo.php:750
 msgid "Note"
 msgstr "Megjegyzés"
 
-#: class-gf-billingo.php:1475
+#: class-gf-billingo.php:1522
 msgid "Online credit card"
 msgstr "Online bankkártya"
 
-#: class-gf-billingo.php:695
+#: class-gf-billingo.php:742
 msgid "Options"
 msgstr "Opciók"
 
@@ -417,71 +461,79 @@ msgstr "Opciók"
 msgid "Order details"
 msgstr "Rendelés adatai"
 
-#: class-gf-billingo.php:491
+#: class-gf-billingo.php:538
 msgid "Other settings"
 msgstr "Egyéb beállítások"
 
-#: class-gf-billingo.php:242 class-gf-billingo.php:514
+#: class-gf-billingo.php:284 class-gf-billingo.php:561
 msgid "Paper"
 msgstr "Papír"
 
-#: class-gf-billingo.php:1479
+#: class-gf-billingo.php:1526
 msgid "Paylike"
 msgstr "Paylike"
 
-#: class-gf-billingo.php:265 class-gf-billingo.php:705
+#: class-gf-billingo.php:310 class-gf-billingo.php:752
 msgid "Payment deadline(days)"
 msgstr "Fizetési határidő(nap)"
 
-#: class-gf-billingo.php:361
+#: class-gf-billingo.php:407
 msgid "Payment method"
 msgstr "Fizetési mód"
 
-#: class-gf-billingo.php:1480
+#: class-gf-billingo.php:1527
 msgid "Payoneer"
 msgstr "Payoneer"
 
-#: class-gf-billingo.php:1476
+#: class-gf-billingo.php:1523
 msgid "PayPal"
 msgstr "PayPal"
 
-#: class-gf-billingo.php:1477
+#: class-gf-billingo.php:1524
 msgid "PayPal post-paid"
 msgstr "PayPal Utólag fizetve"
 
-#: class-gf-billingo.php:1478
+#: class-gf-billingo.php:1525
 msgid "PayU"
 msgstr "PayU"
 
-#: class-gf-billingo.php:486
+#: class-gf-billingo.php:533
 msgid "pcs"
 msgstr "db"
 
-#: class-gf-billingo.php:445
+#: class-gf-billingo.php:491
 msgid "Phone number"
 msgstr "Telefonszám"
 
-#: class-gf-billingo.php:1481
+#: class-gf-billingo.php:1528
 msgid "Pick Pack Pont"
 msgstr "Pick Pack Pont"
 
-#: class-gf-billingo.php:1482
+#: class-gf-billingo.php:1529
 msgid "Post office cheque"
 msgstr "Postai csekk"
 
-#: class-gf-billingo.php:1483
+#: class-gf-billingo.php:1530
 msgid "Postal voucher"
 msgstr "Postautalvány"
 
-#: class-gf-billingo.php:417
+#: class-gf-billingo.php:463
 msgid "Postcode"
 msgstr "Irányítószám"
 
-#: class-gf-billingo.php:255 class-gf-billingo.php:717
+#: class-gf-billingo.php:144
+msgid "PRO version"
+msgstr "PRO verzió"
+
+#: class-gf-billingo.php:121
+msgid "PRO version is active"
+msgstr "PRO verzió aktív"
+
+#: class-gf-billingo.php:298 class-gf-billingo.php:764
 msgid "Proform"
 msgstr "Díjbekérő"
 
-#: class-gf-billingo.php:1176
+#: class-gf-billingo.php:1223
 msgid "Refresh this page to generate a new invoice."
 msgstr "Az oldal frissítése után van lehetőség új számlát készíteni"
 
@@ -489,31 +541,31 @@ msgstr "Az oldal frissítése után van lehetőség új számlát készíteni"
 msgid "Remind me later"
 msgstr "Emlékeztessen később"
 
-#: class-gf-billingo.php:338
+#: class-gf-billingo.php:384
 msgid "Romanian"
 msgstr "Román"
 
-#: class-gf-billingo.php:1507
+#: class-gf-billingo.php:1554
 msgid "Round to 1"
 msgstr "1-re"
 
-#: class-gf-billingo.php:1509
+#: class-gf-billingo.php:1556
 msgid "Round to 10"
 msgstr "10-re"
 
-#: class-gf-billingo.php:1508
+#: class-gf-billingo.php:1555
 msgid "Round to 5"
 msgstr "5-re"
 
-#: class-gf-billingo.php:286
+#: class-gf-billingo.php:331
 msgid "Rounding"
 msgstr "Kerekítés"
 
-#: class-gf-billingo.php:1323 includes/views/html-notice-welcome.php:13
+#: class-gf-billingo.php:1370 includes/views/html-notice-welcome.php:15
 msgid "Settings"
 msgstr "Beállítások"
 
-#: class-gf-billingo.php:114
+#: class-gf-billingo.php:150
 msgid ""
 "Sign in into your Billingo account and generate a new API V3 key. Next, go "
 "to the form settings and setup a new Billingo feed, where you can setup your "
@@ -523,23 +575,23 @@ msgstr ""
 "űrlap beállításoknál hozz létre egy új Billingo feed-et, itt pedig párosítsd "
 "össze az űrlapod adatait a számla adatokkal. "
 
-#: class-gf-billingo.php:463
+#: class-gf-billingo.php:510
 msgid "Single item with the total cost"
 msgstr "Egy tétel a végösszeg mező árával"
 
-#: class-gf-billingo.php:1485
+#: class-gf-billingo.php:1532
 msgid "Skrill"
 msgstr "Skrill"
 
-#: class-gf-billingo.php:342
+#: class-gf-billingo.php:388
 msgid "Slovak"
 msgstr "Szlovák"
 
-#: class-gf-billingo.php:1484
+#: class-gf-billingo.php:1531
 msgid "SZÉP card"
 msgstr "SZÉP kártya"
 
-#: class-gf-billingo.php:279 class-gf-billingo.php:509
+#: class-gf-billingo.php:324 class-gf-billingo.php:556
 msgid "TAX rate"
 msgstr "Áfakulcs"
 
@@ -562,11 +614,11 @@ msgstr ""
 "A #%s sorszámú rendeléshez tartozó számlát nem sikerült valamiért létrehozni "
 "automatikusan. A rendelés jegyzetekben látod a pontos hibát."
 
-#: class-gf-billingo.php:1215
+#: class-gf-billingo.php:1262
 msgid "The invoice has already been marked as paid."
 msgstr "A számla már fizetettnek lett jelölve."
 
-#: class-gf-billingo.php:498
+#: class-gf-billingo.php:545
 msgid ""
 "The invoice will be generated only if this condition is met. You can "
 "generate multiple feeds with different conditions."
@@ -574,11 +626,11 @@ msgstr ""
 "Csak akkor készül el a számla, ha az itt megadott feltétel teljesül. Több "
 "feedet is létrehozhatsz egy űrlaphoz így, különböző beállításokkal."
 
-#: class-gf-billingo.php:289
+#: class-gf-billingo.php:334
 msgid "This changes the total value on the invoice."
 msgstr "Ez a végösszegeket kerekíti a számlán a beállítás szerint."
 
-#: class-gf-billingo.php:282
+#: class-gf-billingo.php:327
 msgid ""
 "This tax rate will be applied to all items on the invoice. The prices should "
 "be gross on the form."
@@ -586,42 +638,58 @@ msgstr ""
 "A kiválasztott áfakulcs a számlán lévő összes tételre érvényes lesz. Az "
 "űrlap által elmentett árakat bruttóként kezeli."
 
-#: class-gf-billingo.php:365
+#: class-gf-billingo.php:411
 msgid "This will be the payment method on the invoice."
 msgstr "Ez lesz ráírva a számlára fizetési módként."
 
-#: class-gf-billingo.php:134
+#: class-gf-billingo.php:170
 #, php-format
 msgid "To generate an invoice, enter your API key in the %ssettings%s."
 msgstr "A számla létrehozásához add meg az API kucsot a %sbeállításokban%s."
 
-#: class-gf-billingo.php:668
+#: class-gf-billingo.php:715
 msgid ""
 "To generate an invoice, you need to specify your API key in the plugin "
 "settings!"
 msgstr "A számla létrehozásához add meg az API kucsodat a beállításokban!"
 
-#: class-gf-billingo.php:1486
+#: class-gf-billingo.php:1533
 msgid "Transferwise"
 msgstr "Transferwise"
 
-#: class-gf-billingo.php:840
+#: class-gf-billingo.php:1592
+msgid ""
+"Unable to activate the PRO version. Please make sure all the details are "
+"correct."
+msgstr ""
+"Nem sikerült aktiválni a PRO verziót. Ellenőrizd az adatokat és próbáld meg "
+"újra."
+
+#: class-gf-billingo.php:887
 msgid "Unable to create the customer."
 msgstr "Nem sikerült létrehozni az ügyfelet."
 
-#: class-gf-billingo.php:1487
+#: class-gf-billingo.php:1629
+msgid ""
+"Unable to deactivate the PRO version. Please make sure all the details are "
+"correct."
+msgstr ""
+"Nem sikerült deaktiválni a PRO verziót. Ellenőrizd az adatokat és próbáld "
+"meg újra."
+
+#: class-gf-billingo.php:1534
 msgid "Upwork"
 msgstr "Upwork"
 
-#: class-gf-billingo.php:431
+#: class-gf-billingo.php:477
 msgid "VAT number"
 msgstr "Adószám"
 
-#: class-gf-billingo.php:1176
+#: class-gf-billingo.php:1223
 msgid "View"
 msgstr "Megtekintés"
 
-#: class-gf-billingo.php:682 class-gf-billingo.php:1082
+#: class-gf-billingo.php:729 class-gf-billingo.php:1129
 msgid "View invoice"
 msgstr "Számla megtekintése"
 
@@ -629,33 +697,33 @@ msgstr "Számla megtekintése"
 msgid "Viszt Péter"
 msgstr "Viszt Péter"
 
-#: class-gf-billingo.php:689 class-gf-billingo.php:1175
+#: class-gf-billingo.php:736 class-gf-billingo.php:1222
 msgid "Void invoice"
 msgstr "Sztornó számla"
 
-#: class-gf-billingo.php:1176
+#: class-gf-billingo.php:1223
 msgid "Void invoice generated:"
 msgstr "Sztornó számla létrehozva:"
 
-#: class-gf-billingo.php:1169
+#: class-gf-billingo.php:1216
 #| msgid "Deposit invoice successfully generated."
 msgid "Void invoice successfully generated."
 msgstr "Sztornó számla sikeresen létrehozva."
 
-#: class-gf-billingo.php:1172
+#: class-gf-billingo.php:1219
 #| msgid "Proforma invoice successfully generated."
 msgid "Void invoice successfully generated: "
 msgstr "Sztornó számla sikeresen létrehozva:"
 
-#: class-gf-billingo.php:724
+#: class-gf-billingo.php:771
 msgid "Void invoice:"
 msgstr "Sztornó számla:"
 
-#: class-gf-billingo.php:1488
+#: class-gf-billingo.php:1535
 msgid "Voucher"
 msgstr "Utalvány"
 
-#: class-gf-billingo.php:1464
+#: class-gf-billingo.php:1511
 msgid "Wire transfer"
 msgstr "Átutalás"
 
@@ -663,7 +731,7 @@ msgstr "Átutalás"
 msgid "Yes, i will rate it!"
 msgstr "Igen, értékelem!"
 
-#: class-gf-billingo.php:304
+#: class-gf-billingo.php:349
 #| msgid ""
 #| "You can create a document block on Billingo's website under Settings / "
 #| "Document blocks. If you don't see your document block in the dropdown, "
@@ -677,7 +745,7 @@ msgstr ""
 "menüpontban tudsz létrehozni. Ha nem látod a legördülőben a létrehozott "
 "számlatömböt, frissítsd az oldalt."
 
-#: class-gf-billingo.php:296
+#: class-gf-billingo.php:341
 #| msgid ""
 #| "You can register your bank account number on Billingo's website under "
 #| "Settings / Bank accounts. If you don't see your bank account in the "

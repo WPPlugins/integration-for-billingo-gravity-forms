@@ -37,6 +37,9 @@ class GFBillingo extends GFFeedAddOn {
 		parent::init();
 		require_once GFBillingo::get_base_path() . '/includes/class-admin-notices.php';
 
+		//Define activation url
+		self::$activation_url = 'https://visztpeter.me';
+
 		add_filter('gform_replace_merge_tags', array($this, 'billingo_merge_tags'), 10, 7);
 		add_action('gform_admin_pre_render', array($this, 'add_merge_tags') );
 	}
@@ -104,11 +107,44 @@ class GFBillingo extends GFFeedAddOn {
 		add_action( 'wp_ajax_gf_billingo_generate_invoice', array( $this, 'generate_invoice_with_ajax' ) );
 		add_action( 'wp_ajax_gf_billingo_void', array( $this, 'generate_invoice_void_with_ajax' ) );
 		add_action( 'wp_ajax_gf_billingo_complete', array( $this, 'generate_invoice_complete_with_ajax' ) );
+		add_action( 'wp_ajax_gf_billingo_pro_check', array( $this, 'pro_check' ) );
+		add_action( 'wp_ajax_gf_billingo_pro_deactivate', array( $this, 'pro_deactivate' ) );
+	}
+
+	public function pro_version_html() {
+		ob_start();
+		?>
+			<?php if(!get_option('_gf_billingo_pro_enabled')): ?>
+				<p><?php _e('Acitvate the PRO version using the license key you bought on <a href="https://visztpeter.me" target="_blank">visztpeter.me</a>.', 'integration-for-billingo-gravity-forms'); ?></p>
+			<?php endif; ?>
+			<?php if(get_option('_gf_billingo_pro_enabled')): ?>
+				<div class="gf_billingo_pro_version_active"><span class="dashicons dashicons-yes"></span> <?php esc_html_e('PRO version is active', 'integration-for-billingo-gravity-forms'); ?></div>
+				<p><?php esc_html_e('License key:', 'integration-for-billingo-gravity-forms'); ?> <?php echo esc_html(get_option('_gf_billingo_pro_key')); ?></p>
+				<p><?php esc_html_e('E-mail address:', 'integration-for-billingo-gravity-forms'); ?> <?php echo esc_html(get_option('_gf_billingo_pro_email')); ?></p>
+			<?php else: ?>
+				<p><input class="input-text regular-input" style="min-width:250px" type="text" name="gf_billingo_pro_key" id="gf_billingo_pro_key" value="" placeholder="<?php esc_html_e('License key', 'integration-for-billingo-gravity-forms'); ?>"></p>
+				<p><input class="input-text regular-input" style="min-width:250px" type="text" name="gf_billingo_pro_email" id="gf_billingo_pro_email" value="" placeholder="<?php esc_html_e('E-mail address used for purchase', 'integration-for-billingo-gravity-forms'); ?>"></p>
+			<?php endif; ?>
+			<p style="margin-bottom: 0px;">
+				<?php if(get_option('_gf_billingo_pro_enabled')): ?>
+					<button class="button-secondary" type="button" name="gf_billingo_wc_billingo_pro_key_deactivate" id="gf_billingo_wc_billingo_pro_key_deactivate"><?php esc_html_e('Deactivate', 'integration-for-billingo-gravity-forms'); ?></button>
+				<?php else: ?>
+					<button class="button-primary" type="button" name="gf_billingo_wc_billingo_pro_key_activate" id="gf_billingo_wc_billingo_pro_key_activate"><?php esc_html_e('Activate', 'integration-for-billingo-gravity-forms'); ?></button>
+				<?php endif; ?>
+			</p>
+			<div class="gf_billingo_pro_alert delete-alert alert_red"><p></p></div>
+		<?php
+		return ob_get_clean();
 	}
 
 	// ------- Plugin settings -------
 	public function plugin_settings_fields() {
 		$settings = array(
+			array(
+				'title'       => esc_html__('PRO version', 'integration-for-billingo-gravity-forms' ),
+				'fields'			=> array(array('type' => 'hidden')), //Workaround, so the description renders
+				'description' => $this->pro_version_html(),
+			),
 			array(
 				'title'       => esc_html__('Billingo account settings', 'integration-for-billingo-gravity-forms' ),
 				'description' => '<p>'.__( 'Sign in into your Billingo account and generate a new API V3 key. Next, go to the form settings and setup a new Billingo feed, where you can setup your customer and invoice data.', 'integration-for-billingo-gravity-forms' ).'</p><br>',
@@ -207,6 +243,12 @@ class GFBillingo extends GFFeedAddOn {
 
   public function feed_settings_fields() {
 		$feed = $this->get_current_feed();
+		$disabled = '';
+		$pro_icon = '';
+		if(get_option('_gf_billingo_pro_enabled')) {
+			$disabled = 'disabled';
+			$pro_icon = '<i class="gf_billingo_pro_label">PRO</i>';
+		}
 
 		return array(
 			array(
@@ -247,19 +289,22 @@ class GFBillingo extends GFFeedAddOn {
 						'required' => true
 					),
 					array(
-						'label' => esc_html__( 'Automatic invoicing', 'integration-for-billingo-gravity-forms' ),
+						'label' => esc_html__( 'Automatic invoicing', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'  => 'proform_invoice_type',
 						'name'  => 'auto_invoice',
+						$disabled => $disabled
 					),
 					array(
-						'label' => esc_html__( 'Proform', 'integration-for-billingo-gravity-forms' ),
+						'label' => esc_html__( 'Proform', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'  => 'proform_invoice_type',
 						'name'  => 'proform_invoice',
+						$disabled => $disabled
 					),
 					array(
-						'label' => esc_html__( 'Mark as paid', 'integration-for-billingo-gravity-forms' ),
+						'label' => esc_html__( 'Mark as paid', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'  => 'proform_invoice_type',
 						'name'  => 'invoice_auto_complete',
+						$disabled => $disabled
 					),
 					array(
 						'label'             => esc_html__('Payment deadline(days)', 'integration-for-billingo-gravity-forms' ),
@@ -306,9 +351,10 @@ class GFBillingo extends GFFeedAddOn {
 						'choices' 					=> $this->get_billingo_invoice_blocks($feed)
 					),
 					array(
-						'label'   => esc_html__('Invoice language', 'integration-for-billingo-gravity-forms' ),
+						'label'   => esc_html__('Invoice language', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'    => 'select',
 						'name'    => 'language',
+						$disabled => $disabled,
 						'choices' => array(
 							array(
 								'label' => esc_html__('Hungarian', 'integration-for-billingo-gravity-forms' ),
@@ -453,10 +499,11 @@ class GFBillingo extends GFFeedAddOn {
 				'title'  => esc_html__('Invoice line items', 'integration-for-billingo-gravity-forms' ),
 				'fields' => array(
 					array(
-						'label'      => esc_html__('Line items', 'integration-for-billingo-gravity-forms' ),
+						'label'      => esc_html__('Line items', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'       => 'radio',
 						'horizontal' => true,
 						'name'       => 'items',
+						$disabled => $disabled,
 						'onChange'	 => 'GFBillingoToggleItems()',
 						'choices'    => array(
 							array(
@@ -1390,6 +1437,9 @@ class GFBillingo extends GFFeedAddOn {
 
 			//Load billingo API
 			$api_key = $this->get_account_info($feed);
+			print_r($api_key);
+			die();
+
 			$billingo = $this->init_api($api_key);
 			$billingo_bank_accounts = false;
 
@@ -1515,6 +1565,79 @@ class GFBillingo extends GFFeedAddOn {
 		}
 
 		return $rounding_choices;
+	}
+
+	public function pro_check() {
+
+		if ( !current_user_can( 'gform_full_access' ) )  {
+			wp_die( esc_html__('You do not have sufficient permissions to access this page.' ) );
+		}
+		$pro_key = sanitize_text_field($_POST['key']);
+		$pro_email = sanitize_text_field($_POST['email']);
+
+		$args = array(
+			'request'     => 'activation',
+			'licence_key' => $pro_key,
+			'email'			  => $pro_email,
+			'product_id' => 'GF_BILLINGO'
+		);
+
+		$base_url = add_query_arg('wc-api', 'software-api-extended', self::$activation_url);
+		$target_url = $base_url . '&' . http_build_query( $args );
+		$data = wp_remote_get( $target_url );
+		$data = json_decode($data['body']);
+
+		if(isset($data->error)) {
+			wp_send_json_error(array(
+				'message' => esc_html__('Unable to activate the PRO version. Please make sure all the details are correct.', 'integration-for-billingo-gravity-forms')
+			));
+		} else {
+
+			//Store the key and email
+			update_option('_gf_billingo_pro_key', $pro_key);
+			update_option('_gf_billingo_pro_email', $pro_email);
+			update_option('_gf_billingo_pro_enabled', true);
+
+			wp_send_json_success();
+		}
+
+	}
+
+	public function pro_deactivate() {
+
+		if ( !current_user_can( 'gform_full_access' ) )  {
+			wp_die( esc_html__('You do not have sufficient permissions to access this page.' ) );
+		}
+		$pro_key = get_option('_gf_billingo_pro_key');
+		$pro_email = get_option('_gf_billingo_pro_email');
+
+		$args = array(
+			'request' => 'activation_reset',
+			'email' => $pro_email,
+			'licence_key' => $pro_key,
+			'product_id' => 'GF_BILLINGO'
+		);
+
+		//Execute request (function below)
+		$base_url = add_query_arg('wc-api', 'software-api-extended', self::$activation_url);
+		$target_url = $base_url . '&' . http_build_query( $args );
+		$data = wp_remote_get( $target_url );
+		$data = json_decode($data['body']);
+
+		if(isset($data->error)) {
+			wp_send_json_error(array(
+				'message' => esc_html__('Unable to deactivate the PRO version. Please make sure all the details are correct.', 'integration-for-billingo-gravity-forms')
+			));
+		} else {
+
+			//Store the key and email
+			delete_option('_gf_billingo_pro_key');
+			delete_option('_gf_billingo_pro_email');
+			delete_option('_gf_billingo_pro_enabled');
+
+			wp_send_json_success();
+		}
+
 	}
 
 }

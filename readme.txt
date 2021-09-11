@@ -3,13 +3,18 @@ Contributors: passatgt
 Tags: billingo, gravity forms, szamlazo, magyar
 Requires at least: 5.0
 Tested up to: 5.8
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Billingo összeköttetés Gravity Forms-hoz(nem hivatalos bővítmény)
 
 == Description ==
+
+> **PRO verzió**
+> A bővítménynek elérhető a PRO verziója 10.000 Ft-ért, amelyet itt vásárolhatsz meg: [https://visztpeter.me/](https://visztpeter.me/)
+> A licensz kulcs egy weboldalon aktiválható és 1 év emailes support is jár hozzá beállításhoz, testreszabáshoz, konfiguráláshoz.
+> A vásárlással támogathatod a fejlesztést akkor is, ha esetleg a PRO verzióban elérhető funkciókra nincs is szükséged.
 
 = Funkciók =
 
@@ -64,6 +69,12 @@ Billingo is an external service and has it's own [Terms of Service](https://www.
 4. Az űrlap beállításainál keresd meg a Billingo opciót és hozz létre egy új Feed-et hozzá. Itt kell megadnod, hogy az űrlapod mezői közül melyek a vásárlód, termékeid adatai.
 4. Működik
 
+== Frequently Asked Questions ==
+
+= Mi a különbség a PRO verzió és az ingyenes között? =
+
+Az ingyenes verzió minimális beállítási lehetőséget nyújt, így a teljeskörű használathoz ajánlott a PRO verzió, amiről [itt](https://visztpeter.me/) olvashatsz. Továbbá 1 éves emailes support is jár hozzá.
+
 == Screenshots ==
 
 1. Beállítások képernyő(Gravity Forms / Beállítások)
@@ -71,5 +82,8 @@ Billingo is an external service and has it's own [Terms of Service](https://www.
 
 == Changelog ==
 
-= 1.0 =
+= 1.0.1 =
+* Hibajavítások
+
+= 1.0.0 =
 * WordPress.org-ra feltöltött plugin első verziója

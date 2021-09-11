@@ -197,5 +197,67 @@ jQuery(document).ready(function($) {
 			$(el).fadeOut(100);
 		});
 	});
-	
+
+	$('#gf_billingo_wc_billingo_pro_key_activate').click(function(e){
+    e.preventDefault();
+
+    var key = $('#gf_billingo_pro_key').val();
+    var email = $('#gf_billingo_pro_email').val();
+    var button = $(this);
+    var form = button.parents('.gform-settings-panel__content');
+
+    var data = {
+      action: 'gf_billingo_pro_check',
+      key: key,
+      email: email
+    };
+
+    GFBillingoBlockMetabox(form, '#F6FBFD');
+
+    form.find('.notice').hide();
+
+    $.post(ajaxurl, data, function(response) {
+      //Remove old messages
+      if(response.success) {
+        window.location.reload();
+        return;
+      } else {
+        form.find('.alert_red p').html(response.data.message);
+        form.find('.alert_red').show();
+      }
+      form.unblock();
+    });
+
+		return false;
+
+  });
+
+  $('#gf_billingo_wc_billingo_pro_key_deactivate').click(function(e){
+    e.preventDefault();
+
+    var button = $(this);
+    var form = button.parents('.gform-settings-panel__content');
+
+    var data = {
+      action: 'gf_billingo_pro_deactivate'
+    };
+
+    GFBillingoBlockMetabox(form, '#fff');
+
+    form.find('.notice').hide();
+
+    $.post(ajaxurl, data, function(response) {
+      //Remove old messages
+      if(response.success) {
+        window.location.reload();
+        return;
+      } else {
+        form.find('.alert_red p').html(response.data.message);
+        form.find('.alert_red').show();
+      }
+      form.unblock();
+    });
+
+  });
+
 });
