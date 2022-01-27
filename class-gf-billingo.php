@@ -1437,9 +1437,6 @@ class GFBillingo extends GFFeedAddOn {
 
 			//Load billingo API
 			$api_key = $this->get_account_info($feed);
-			print_r($api_key);
-			die();
-
 			$billingo = $this->init_api($api_key);
 			$billingo_bank_accounts = false;
 
