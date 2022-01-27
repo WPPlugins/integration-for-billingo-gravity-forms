@@ -245,7 +245,7 @@ class GFBillingo extends GFFeedAddOn {
 		$feed = $this->get_current_feed();
 		$disabled = '';
 		$pro_icon = '';
-		if(get_option('_gf_billingo_pro_enabled')) {
+		if(!get_option('_gf_billingo_pro_enabled')) {
 			$disabled = 'disabled';
 			$pro_icon = '<i class="gf_billingo_pro_label">PRO</i>';
 		}
@@ -1432,11 +1432,13 @@ class GFBillingo extends GFFeedAddOn {
 	}
 
 	public function get_billingo_bank_accounts($feed, $refresh = false) {
-		$bank_accounts = get_transient('gf_billingo_bank_accounts');
+		$api_key = $this->get_account_info($feed);
+		$api_key_id = substr($api_key, 0, 5);
+
+		$bank_accounts = get_transient('gf_billingo_bank_accounts_'.$api_key_id);
 		if (!$bank_accounts || $refresh) {
 
 			//Load billingo API
-			$api_key = $this->get_account_info($feed);
 			$billingo = $this->init_api($api_key);
 			$billingo_bank_accounts = false;
 
@@ -1453,7 +1455,7 @@ class GFBillingo extends GFFeedAddOn {
 			}
 
 			//Save bank accounts for a day
-			set_transient('gf_billingo_bank_accounts', $bank_accounts, 60 * 60 * 24);
+			set_transient('gf_billingo_bank_accounts_'.$api_key_id, $bank_accounts, 60 * 60 * 24);
 		}
 
 		$bank_account_choices = array();
@@ -1468,12 +1470,13 @@ class GFBillingo extends GFFeedAddOn {
 	}
 
 	public function get_billingo_invoice_blocks($feed, $refresh = false) {
-		$invoice_blocks = get_transient('gf_billingo_invoice_blocks');
+		$api_key = $this->get_account_info($feed);
+		$api_key_id = substr($api_key, 0, 5);
 
+		$invoice_blocks = get_transient('gf_billingo_invoice_blocks_'.$api_key_id);
 		if (!$invoice_blocks || $refresh) {
 
 			//Load billingo API
-			$api_key = $this->get_account_info($feed);
 			$billingo = $this->init_api($api_key);
 			$billingo_invoice_blocks = false;
 
@@ -1489,7 +1492,7 @@ class GFBillingo extends GFFeedAddOn {
 			}
 
 			//Save vat ids for a day
-			set_transient('gf_billingo_invoice_blocks', $invoice_blocks, 60 * 60 * 24);
+			set_transient('gf_billingo_invoice_blocks_'.$api_key_id, $invoice_blocks, 60 * 60 * 24);
 		}
 
 		$invoice_block_choices = array();
