@@ -209,7 +209,8 @@ jQuery(document).ready(function($) {
     var data = {
       action: 'gf_billingo_pro_check',
       key: key,
-      email: email
+      email: email,
+			nonce: button.data('nonce')
     };
 
     GFBillingoBlockMetabox(form, '#F6FBFD');
@@ -239,7 +240,8 @@ jQuery(document).ready(function($) {
     var form = button.parents('.gform-settings-panel__content');
 
     var data = {
-      action: 'gf_billingo_pro_deactivate'
+      action: 'gf_billingo_pro_deactivate',
+			nonce: button.data('nonce')
     };
 
     GFBillingoBlockMetabox(form, '#fff');

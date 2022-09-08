@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: billingo, gravity forms, szamlazo, magyar
 Requires at least: 5.0
 Tested up to: 5.9
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,7 +82,10 @@ Az ingyenes verzió minimális beállítási lehetőséget nyújt, így a teljes
 
 == Changelog ==
 
-= 1.0.2 =
+= 1.0.4 =
+* PRO verzió aktiválás/deaktiválás biztonsági javítás
+
+= 1.0.3 =
 * PRO verzió hibajavítás
 * Bankszámlaszám / számlatömb választó hibajavítás
 

@@ -127,9 +127,9 @@ class GFBillingo extends GFFeedAddOn {
 			<?php endif; ?>
 			<p style="margin-bottom: 0px;">
 				<?php if(get_option('_gf_billingo_pro_enabled')): ?>
-					<button class="button-secondary" type="button" name="gf_billingo_wc_billingo_pro_key_deactivate" id="gf_billingo_wc_billingo_pro_key_deactivate"><?php esc_html_e('Deactivate', 'integration-for-billingo-gravity-forms'); ?></button>
+					<button data-nonce="<?php echo wp_create_nonce( 'gf_billingo_license_check' )?>"  class="button-secondary" type="button" name="gf_billingo_wc_billingo_pro_key_deactivate" id="gf_billingo_wc_billingo_pro_key_deactivate"><?php esc_html_e('Deactivate', 'integration-for-billingo-gravity-forms'); ?></button>
 				<?php else: ?>
-					<button class="button-primary" type="button" name="gf_billingo_wc_billingo_pro_key_activate" id="gf_billingo_wc_billingo_pro_key_activate"><?php esc_html_e('Activate', 'integration-for-billingo-gravity-forms'); ?></button>
+					<button data-nonce="<?php echo wp_create_nonce( 'gf_billingo_license_check' )?>"  class="button-primary" type="button" name="gf_billingo_wc_billingo_pro_key_activate" id="gf_billingo_wc_billingo_pro_key_activate"><?php esc_html_e('Activate', 'integration-for-billingo-gravity-forms'); ?></button>
 				<?php endif; ?>
 			</p>
 			<div class="gf_billingo_pro_alert delete-alert alert_red"><p></p></div>
@@ -789,6 +789,9 @@ class GFBillingo extends GFFeedAddOn {
 
 	public function generate_invoice_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
+		if ( ! current_user_can( 'gform_full_access' ) ) {
+			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
+		}
 		$order_id = intval($_POST['order']);
 
 		$entry = GFAPI::get_entry( $order_id );
@@ -841,7 +844,7 @@ class GFBillingo extends GFFeedAddOn {
 				'country_code' => $this->get_field_value( $form, $entry, $feed['meta']['customer_address_country'] ) ? : 'HU',
 			]
 		];
-
+		
 		//Set partner name
 		if($this->get_field_value( $form, $entry, $feed['meta']['customer_company'] )) {
 			$partnerData['name'] = $this->get_field_value( $form, $entry, $feed['meta']['customer_company'] );
@@ -1135,6 +1138,9 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate Sztornó invoice with Ajax
 	public function generate_invoice_void_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
+		if ( ! current_user_can( 'gform_full_access' ) ) {
+			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
+		}
 		$order_id = intval($_POST['order']);
 		$entry = GFAPI::get_entry( $order_id );
 		$form = GFAPI::get_form( $entry['form_id'] );
@@ -1228,6 +1234,9 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate complete invoice with Ajax
 	public function generate_invoice_complete_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
+		if ( ! current_user_can( 'gform_full_access' ) ) {
+			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
+		}
 		$order_id = intval($_POST['order']);
 		$entry = GFAPI::get_entry( $order_id );
 		$form = GFAPI::get_form( $entry['form_id'] );
@@ -1568,7 +1577,7 @@ class GFBillingo extends GFFeedAddOn {
 	}
 
 	public function pro_check() {
-
+		check_ajax_referer( 'gf_billingo_license_check', 'nonce' );
 		if ( !current_user_can( 'gform_full_access' ) )  {
 			wp_die( esc_html__('You do not have sufficient permissions to access this page.' ) );
 		}
@@ -1604,7 +1613,7 @@ class GFBillingo extends GFFeedAddOn {
 	}
 
 	public function pro_deactivate() {
-
+		check_ajax_referer( 'gf_billingo_license_check', 'nonce' );
 		if ( !current_user_can( 'gform_full_access' ) )  {
 			wp_die( esc_html__('You do not have sufficient permissions to access this page.' ) );
 		}
