@@ -844,7 +844,7 @@ class GFBillingo extends GFFeedAddOn {
 				'country_code' => $this->get_field_value( $form, $entry, $feed['meta']['customer_address_country'] ) ? : 'HU',
 			]
 		];
-		
+
 		//Set partner name
 		if($this->get_field_value( $form, $entry, $feed['meta']['customer_company'] )) {
 			$partnerData['name'] = $this->get_field_value( $form, $entry, $feed['meta']['customer_company'] );
@@ -955,8 +955,8 @@ class GFBillingo extends GFFeedAddOn {
 
 		//Calculate taxes
 		$tax_percentage = 0;
-		if(is_numeric($vat_type)) {
-			$tax_percentage = $vat_type;
+		if(strpos($vat_type, '%') !== false) {
+			$tax_percentage = (int)$vat_type;
 		}
 
 		if($items_type == 'single_total') {
@@ -1360,11 +1360,11 @@ class GFBillingo extends GFFeedAddOn {
 		if($field_id == 'gf_billingo_column') {
 			$value = '';
 
-			if(!$this->is_invoice_generated($entry['id'])) {
+			if($this->is_invoice_generated($entry['id'])) {
 				$value .= '<a href="'.$this->generate_download_link($entry['id']).'" class="button gf-billingo-entry-list-button gf-billingo-entry-list-button-invoice" target="_blank" title="Billingo számla" style="float:left;margin-right:5px;border:1px solid #FF6867"><span></span></a>';
 			}
 
-			if(!gform_get_meta($entry['id'],'gf_billingo_proform_url')) {
+			if(gform_get_meta($entry['id'],'gf_billingo_proform_url')) {
 				$value .= '<a href="'.$this->generate_download_link($entry['id'], 'proform').'" class="button gf-billingo-entry-list-button gf-billingo-entry-list-button-proform" target="_blank" title="Billingo díjbekérő" style="float:left;margin-right:5px;border:1px solid #FF6867"><span></span></a>';
 			}
 
