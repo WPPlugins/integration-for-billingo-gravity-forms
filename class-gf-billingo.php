@@ -1265,7 +1265,7 @@ class GFBillingo extends GFFeedAddOn {
 			return $response;
 		}
 
-		//If already marked as payed
+		//If already marked as paid
 		if($completed) {
 			$response['error'] = true;
 			$response['messages'][] = esc_html__('The invoice has already been marked as paid.', 'integration-for-billingo-gravity-forms');
@@ -1290,11 +1290,11 @@ class GFBillingo extends GFFeedAddOn {
 		$paydata = array(
 			'date' => date('Y-m-d'),
 			'price' => round($gross_total,2),
-			'payment_method' => $this->get_field_value( $form, $entry, $feed['meta']['payment_method'] )
+			'payment_method' => rgars( $feed, 'meta/payment_method' )
 		);
-
+		
 		//Mark invoice as paid
-		$paid = $billingo->put("documents/{$invoice_id}/payments", apply_filters('gf_billingo_complete', array($paydata), $order));
+		$paid = $billingo->put("documents/{$invoice_id}/payments", apply_filters('gf_billingo_complete', array($paydata), $feed, $entry, $form));
 
 		//Check for errors
 		if(is_wp_error($paid)) {

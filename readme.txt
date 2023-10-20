@@ -2,8 +2,8 @@
 Contributors: passatgt
 Tags: billingo, gravity forms, szamlazo, magyar
 Requires at least: 5.0
-Tested up to: 5.9
-Stable tag: 1.0.5
+Tested up to: 6.3.2
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Az ingyenes verzió minimális beállítási lehetőséget nyújt, így a teljes
 2. Űrlap Feed beállítások
 
 == Changelog ==
+
+= 1.0.6 =
+* Fizetettnek jelölés javítás
+* Kompatibilitás megjelölése új WP verzióval
 
 = 1.0.5 =
 * Áfakulcs számítás javítás
