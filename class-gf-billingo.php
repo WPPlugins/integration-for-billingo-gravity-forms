@@ -98,6 +98,8 @@ class GFBillingo extends GFFeedAddOn {
 		parent::init_frontend();
 
 		add_action( 'gform_post_payment_completed', array( $this, 'process_payment' ), 10, 2 );
+		add_action( 'gform_after_submission', array( $this, 'process_payment_v2' ), 10, 2 );
+
 	}
 
 	//------- AJAX FUNCTIONS ------------------//
@@ -292,6 +294,19 @@ class GFBillingo extends GFFeedAddOn {
 						'label' => esc_html__( 'Automatic invoicing', 'integration-for-billingo-gravity-forms' ).$pro_icon,
 						'type'  => 'proform_invoice_type',
 						'name'  => 'auto_invoice',
+						$disabled => $disabled
+					),
+					array(
+						'label' => esc_html__( 'Automata számlakészítés beküldéskor', 'integration-for-billingo-gravity-forms' ).$pro_icon,
+						'type'  => 'checkbox',
+						'name'  => 'force_auto_invoice',
+						'choices' => array(
+							array(
+								'label'         => esc_html__( 'Automatizálás futtatása beküldéskor(alapból csak sikeres fizetés után)', 'integration-for-billingo-gravity-forms' ),
+								'name'          => 'force_auto_invoice',
+								'default_value' => 0,
+							)
+            			),
 						$disabled => $disabled
 					),
 					array(
@@ -691,7 +706,19 @@ class GFBillingo extends GFFeedAddOn {
 
 		}
 	}
+	public function process_payment_v2( $entry, $action ) {
+		$form = GFAPI::get_form( $entry['form_id'] );
+		$feed = $this->get_single_submission_feed($entry, $form);
+		if($this->is_custom_logic_met( 'auto_invoice', $form, $entry, $feed ) && rgars( $feed, 'meta/force_auto_invoice' )) {
+			$return_info = $this->generate_invoice($feed, $entry, $form, false);
 
+			//If credit entry enabled for payment method
+			if($this->is_custom_logic_met( 'invoice_auto_complete', $form, $entry, $feed )) {
+				$this->generate_invoice_complete($feed, $entry, $form);
+			}
+
+		}
+	}
 	public function register_meta_box( $meta_boxes, $entry, $form ) {
     // If the form has an active feed belonging to this add-on and the API can be initialized, add the meta box.
     if ( $this->get_active_feeds( $form['id'] ) ) {
@@ -1093,7 +1120,6 @@ class GFBillingo extends GFFeedAddOn {
 			$invoice_name = $invoice['invoice_number'];
 		}
 		$invoice_id = $invoice['id'];
-		$invoice_pdf = $pdf_file_name;
 
 		//Save data
 		if($payment_request) {
@@ -1199,14 +1225,13 @@ class GFBillingo extends GFFeedAddOn {
 			$invoice_void_name = $invoice_void['invoice_number'];
 		}
 		$invoice_void_id = $invoice_void['id'];
-		$invoice_void_pdf = $pdf_file_name;
 
 		//Create response
 		$response['name'] = $invoice_void_name;
 
 		//Store as a custom field
-		gform_update_meta( rgar( $entry, 'id' ), 'gf_billingo_void_id', $invoice_id );
-		gform_update_meta( rgar( $entry, 'id' ), 'gf_billingo_void_name', $invoice_name );
+		gform_update_meta( rgar( $entry, 'id' ), 'gf_billingo_void_id', $invoice_void_id );
+		gform_update_meta( rgar( $entry, 'id' ), 'gf_billingo_void_name', $invoice_void_name );
 		gform_update_meta( rgar( $entry, 'id' ), 'gf_billingo_void_url', $billingo_url );
 
 		//Remove existing szamla
@@ -1222,11 +1247,11 @@ class GFBillingo extends GFFeedAddOn {
 		$response['messages'][] = esc_html__('Void invoice successfully generated.','integration-for-billingo-gravity-forms');
 
 		//Update order notes
-		$this->add_note( rgar( $entry, 'id' ), esc_html__('Void invoice successfully generated: ', 'integration-for-billingo-gravity-forms' ).$invoice_name, 'success' );
+		$this->add_note( rgar( $entry, 'id' ), esc_html__('Void invoice successfully generated: ', 'integration-for-billingo-gravity-forms' ).$invoice_void_name, 'success' );
 
 		//Return the download url
 		$response['link'] = '<p>'.__('Void invoice','integration-for-billingo-gravity-forms').': '.date("Y-m-d").'</a></p>';
-		$response['link'] = '<p>'.__('Void invoice generated:', 'integration-for-billingo-gravity-forms') . '<a href="'.$pdf_url.'" target="_blank">'.__('View','integration-for-billingo-gravity-forms').'</a><br><small>'.esc_html__('Refresh this page to generate a new invoice.', 'integration-for-billingo-gravity-forms').'</small></p>';
+		$response['link'] = '<p>'.__('Void invoice generated:', 'integration-for-billingo-gravity-forms') . '<a href="'.$billingo_url.'" target="_blank">'.__('View','integration-for-billingo-gravity-forms').'</a><br><small>'.esc_html__('Refresh this page to generate a new invoice.', 'integration-for-billingo-gravity-forms').'</small></p>';
 
 		return $response;
 	}
