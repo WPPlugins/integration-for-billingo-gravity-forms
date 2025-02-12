@@ -816,7 +816,7 @@ class GFBillingo extends GFFeedAddOn {
 
 	public function generate_invoice_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gform_full_access' ) ) {
+		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
 			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
@@ -1164,7 +1164,7 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate Sztornó invoice with Ajax
 	public function generate_invoice_void_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gform_full_access' ) ) {
+		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
 			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
@@ -1259,7 +1259,7 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate complete invoice with Ajax
 	public function generate_invoice_complete_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gform_full_access' ) ) {
+		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
 			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
