@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p><?php esc_html_e('In order to use every function, like automatic invoicing, language settings and more, you might need the PRO version.', 'integration-for-billingo-gravity-forms'); ?></p>
 		<p>
 			<a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://visztpeter.me/"><?php esc_html_e( 'Buy the PRO version', 'integration-for-billingo-gravity-forms' ); ?></a>
-			<a class="button-secondary" href="<?php echo esc_url(admin_url( wp_nonce_url('admin.php?page=gf_settings&subview=gravityformsbillingo&welcome=1', 'wc-billingo-hide-notice' ) )); ?>"><?php esc_html_e( 'Settings', 'integration-for-billingo-gravity-forms' ); ?></a>
+			<a class="button-secondary" href="<?php echo esc_url(admin_url( wp_nonce_url('admin.php?page=gf_settings&subview=integration-for-billingo-gravity-forms&welcome=1', 'wc-billingo-hide-notice' ) )); ?>"><?php esc_html_e( 'Settings', 'integration-for-billingo-gravity-forms' ); ?></a>
 		</p>
 	</div>
 </div>

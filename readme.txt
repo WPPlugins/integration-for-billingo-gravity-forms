@@ -3,7 +3,7 @@ Contributors: passatgt
 Tags: billingo, gravity forms, szamlazo, magyar
 Requires at least: 5.0
 Tested up to: 6.7.2
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ Az ingyenes verzió minimális beállítási lehetőséget nyújt, így a teljes
 2. Űrlap Feed beállítások
 
 == Changelog ==
+
+= 1.0.9 =
+* Díjbekérő számlázásakor is állítható a teljesítési idő
 
 = 1.0.8 =
 * gravityforms_edit_entries jogosultság használata számlakészítéshez

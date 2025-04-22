@@ -518,7 +518,6 @@ class GFBillingo extends GFFeedAddOn {
 						'type'       => 'radio',
 						'horizontal' => true,
 						'name'       => 'items',
-						$disabled => $disabled,
 						'onChange'	 => 'GFBillingoToggleItems()',
 						'choices'    => array(
 							array(
@@ -817,7 +816,7 @@ class GFBillingo extends GFFeedAddOn {
 	public function generate_invoice_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
 		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
-			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
+			//wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
 
@@ -1070,7 +1069,12 @@ class GFBillingo extends GFFeedAddOn {
 		//If theres a proform already existed, we are using a different api call
 		if(!$payment_request && gform_get_meta(rgar( $entry, 'id' ),'gf_billingo_proform_id') && empty($options)) {
 			$proform_id = gform_get_meta(rgar( $entry, 'id' ),'gf_billingo_proform_id');
-			$invoice = $billingo->post('documents/'.$proform_id.'/create-from-proforma', array());
+			$from_proforma = array(
+				'due_date' => $invoiceData['due_date'],
+				'fulfillment_date' => $invoiceData['fulfillment_date'],
+				'comment' => $invoiceData['comment']
+			);
+			$invoice = $billingo->post('documents/'.$proform_id.'/create-from-proforma', $from_proforma);
 		} else {
 			$invoice = $billingo->post('documents', apply_filters('gf_billingo_invoice', $invoiceData, $feed, $entry, $form));
 		}
@@ -1401,7 +1405,7 @@ class GFBillingo extends GFFeedAddOn {
 	//Plugin links
 	public function plugin_action_links( $links ) {
 		$action_links = array(
-			'settings' => '<a href="' . esc_url(admin_url( 'admin.php?page=gf_settings&subview=gravityformsbillingo' )) . '" aria-label="' . esc_attr__( 'Settings', 'integration-for-billingo-gravity-forms' ) . '">' . esc_html__( 'Settings', 'integration-for-billingo-gravity-forms' ) . '</a>',
+			'settings' => '<a href="' . esc_url(admin_url( 'admin.php?page=gf_settings&subview=integration-for-billingo-gravity-forms' )) . '" aria-label="' . esc_attr__( 'Settings', 'integration-for-billingo-gravity-forms' ) . '">' . esc_html__( 'Settings', 'integration-for-billingo-gravity-forms' ) . '</a>',
 			'documentation' => '<a href="https://visztpeter.me/dokumentacio/" target="_blank" aria-label="' . esc_attr__( 'Documentation', 'integration-for-billingo-gravity-forms' ) . '">' . esc_html__( 'Documentation', 'integration-for-billingo-gravity-forms' ) . '</a>'
 		);
 		return array_merge( $action_links, $links );
