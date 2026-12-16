@@ -22,9 +22,10 @@ if ( ! class_exists( 'GFBillingo_API', false ) ) :
 				'headers' => array(
 					'Content-Type' => 'application/json; charset=utf-8',
 					'Accept' => 'application/json',
-					'X-Api-Key' => $this->api_key
+					'X-Api-Key' => $this->api_key,
 				),
-				'method' => $method
+				'method' => $method,
+				'timeout' => 45,
 			);
 
 			//If its a post or put request, define body too
