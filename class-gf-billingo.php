@@ -734,7 +734,7 @@ class GFBillingo extends GFFeedAddOn {
 	public function add_details_meta_box( $args ) {
 	    $form  = $args['form'];
 	    $entry = $args['entry'];
-			$feed = $this->get_single_submission_feed($entry, $form);
+			$feed = $this->get_manual_feed($entry, $form);
 			?>
 
 			<?php if(!$this->is_valid_credentials()): ?>
@@ -803,6 +803,18 @@ class GFBillingo extends GFFeedAddOn {
 			<?php
 	}
 
+	//Get the feed for manual actions on an entry. Unlike automatic processing, the feed's
+	//conditional logic is not enforced here: fall back to the first active feed of the form.
+	public function get_manual_feed( $entry, $form ) {
+		$feed = $this->get_single_submission_feed( $entry, $form );
+		if ( $feed ) {
+			return $feed;
+		}
+
+		$feeds = $this->get_active_feeds( $form['id'] );
+		return ! empty( $feeds ) ? $feeds[0] : false;
+	}
+
 	//Check if it was already generated or not
 	public function is_invoice_generated( $order_id ) {
 		$invoice_name = gform_get_meta($order_id,'gf_billingo_invoice_id');
@@ -815,14 +827,21 @@ class GFBillingo extends GFFeedAddOn {
 
 	public function generate_invoice_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
-			//wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
+		if ( ! GFCommon::current_user_can_any( 'gravityforms_edit_entries' ) ) {
+			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
 
 		$entry = GFAPI::get_entry( $order_id );
 		$form = GFAPI::get_form( $entry['form_id'] );
-		$feed = $this->get_single_submission_feed($entry, $form);
+		$feed = $this->get_manual_feed($entry, $form);
+
+		if ( ! $feed ) {
+			wp_send_json_success( array(
+				'error'    => true,
+				'messages' => array( esc_html__( 'No active Billingo feed found for this form.', 'integration-for-billingo-gravity-forms' ) ),
+			) );
+		}
 
 		$return_info = $this->generate_invoice($feed, $entry, $form);
 
@@ -1168,13 +1187,13 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate Sztornó invoice with Ajax
 	public function generate_invoice_void_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
+		if ( ! GFCommon::current_user_can_any( 'gravityforms_edit_entries' ) ) {
 			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
 		$entry = GFAPI::get_entry( $order_id );
 		$form = GFAPI::get_form( $entry['form_id'] );
-		$feed = $this->get_single_submission_feed($entry, $form);
+		$feed = $this->get_manual_feed($entry, $form);
 		$return_info = $this->generate_invoice_void($feed, $entry, $form);
 		wp_send_json_success($return_info);
 	}
@@ -1263,13 +1282,13 @@ class GFBillingo extends GFFeedAddOn {
 	//Generate complete invoice with Ajax
 	public function generate_invoice_complete_with_ajax() {
 		check_ajax_referer( 'gf_generate_invoice', 'nonce' );
-		if ( ! current_user_can( 'gravityforms_edit_entries' ) ) {
+		if ( ! GFCommon::current_user_can_any( 'gravityforms_edit_entries' ) ) {
 			wp_die( esc_html__( 'Cheatin&#8217; huh?', 'gf-szamlazz' ) );
 		}
 		$order_id = intval($_POST['order']);
 		$entry = GFAPI::get_entry( $order_id );
 		$form = GFAPI::get_form( $entry['form_id'] );
-		$feed = $this->get_single_submission_feed($entry, $form);
+		$feed = $this->get_manual_feed($entry, $form);
 		$return_info = $this->generate_invoice_complete($feed, $entry, $form);
 		wp_send_json_success($return_info);
 	}
